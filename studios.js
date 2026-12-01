@@ -49,10 +49,12 @@ window.STUDIOS = [
     genres: [],
   },
   {
-    city: "Adoulin", character: "Arciela", live: false,
-    tagline: "Quiet hours in the new frontier city.",
+    city: "Adoulin", character: "Arciela", live: true,
+    tagline: "Frontier maps by candlelight, airships over the harbor, the great trees beyond the wall.",
+    url: "https://codemaverick-hub.github.io/adoulin-frontier/",
+    art: "art/adoulin-arciela.jpg", preview: "art/adoulin-preview.mp4",
     accent: "#8ab8e8",
-    genres: [],
+    genres: [["Frontier lofi", "live"], ["Wildlands cinematic", "live"]],
   },
   {
     city: "Tavnazia", character: "Prishe", live: false,
