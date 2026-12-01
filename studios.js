@@ -1,0 +1,35 @@
+// One entry per city studio. The hub page builds a card from each, in this order.
+// To add a studio: copy a block. To flip one live: set live: true, add url, art and preview.
+//   art     = key art still (jpg, ~800 px wide) in art/
+//   preview = short muted loop (mp4, 640 px, no audio) in art/; cut it with the ffmpeg line in HANDOFF.md
+//   genres  = [name, "live" | "soon"] pairs
+window.STUDIOS = [
+  {
+    city: "Bastok", character: "Elivira", live: true,
+    tagline: "Rain on the window, a mug of something warm, the lamps of Bastok glowing below.",
+    url: "https://codemaverick-hub.github.io/bastok-nightshift/",
+    art: "art/bastok-elivira.jpg", preview: "art/bastok-preview.mp4",
+    accent: "#6f8fe0",
+    genres: [["Nightshift lofi", "live"], ["Iron Metal", "soon"], ["After Hours Jazz", "soon"]],
+  },
+  {
+    city: "Windurst", character: "Perih Vashai", live: true,
+    tagline: "A starlit treehouse, warm tea, and the windmills turning slow.",
+    url: "https://codemaverick-hub.github.io/windurst-starlight/",
+    art: "art/windurst-perih.jpg", preview: "art/windurst-preview.mp4",
+    accent: "#7fcf9a",
+    genres: [["Starlight lofi", "live"], ["Starwood Folk", "soon"], ["Ambient", "soon"]],
+  },
+  {
+    city: "San d'Oria", character: "Curilla", live: false,
+    tagline: "A knight off duty, somewhere in the Kingdom.",
+    accent: "#d9727a",
+    genres: [],
+  },
+  {
+    city: "Norg", character: "Lion", live: false,
+    tagline: "Lantern light in the pirates' hideout.",
+    accent: "#e0b062",
+    genres: [],
+  },
+];
