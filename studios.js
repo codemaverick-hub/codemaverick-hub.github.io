@@ -122,4 +122,12 @@ window.STUDIOS = [
     accent: "#9fc4ec",
     genres: [["Ru'Aun Sky Harp", "live"], ["Tu'Lia Nocturnes", "live"]],
   },
+  {
+    city: "Kazham", character: "Nanaa Mihgo", era: "present", live: true,
+    tagline: "A Mithran thief off duty: a hammock on the veranda, a coconut cup, torchlight over the lagoon.",
+    url: "https://codemaverick-hub.github.io/kazham-island-nights/",
+    art: "art/kazham-nanaa.jpg", preview: "art/kazham-nanaa-preview.mp4",
+    accent: "#f2a24e",
+    genres: [["Island lofi", "live"], ["Rainforest ambient", "live"]],
+  },
 ];
