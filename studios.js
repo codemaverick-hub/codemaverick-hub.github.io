@@ -116,4 +116,12 @@ window.STUDIOS = [
     accent: "#e8d27a",
     genres: [["Candlelight piano", "live"], ["Dawn Choir", "live"]],
   },
+  {
+    city: "Sky · Ru'Aun Gardens", character: "Ark Angel EV", era: "present", live: true,
+    tagline: "An Ark Angel off duty: tea in a moonlit stone pavilion, waterfalls falling into a sea of clouds.",
+    url: "https://codemaverick-hub.github.io/ruaun-sky-pavilion/",
+    art: "art/sky-ark-angel-ev.jpg", preview: "art/sky-ark-angel-ev-preview.mp4",
+    accent: "#9fc4ec",
+    genres: [["Ru'Aun Sky Harp", "live"], ["Tu'Lia Nocturnes", "live"]],
+  },
 ];
