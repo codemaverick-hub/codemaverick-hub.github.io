@@ -43,10 +43,12 @@ window.STUDIOS = [
     genres: [],
   },
   {
-    city: "Aht Urhgan", character: "Aphmau", live: false,
-    tagline: "Warm desert night over the Empire's rooftops.",
+    city: "Aht Urhgan", character: "Aphmau", live: true,
+    tagline: "Chai on a palace balcony, brass lanterns, and the domes of Whitegate over a moonlit sea.",
+    url: "https://codemaverick-hub.github.io/whitegate-nights/",
+    art: "art/ahturhgan-aphmau.jpg", preview: "art/ahturhgan-preview.mp4",
     accent: "#e8956a",
-    genres: [],
+    genres: [["Whitegate Nights lofi", "live"], ["Night Bazaar ambient", "live"]],
   },
   {
     city: "Adoulin", character: "Arciela", live: true,
