@@ -110,9 +110,15 @@
   <p>🎵 All music is original, made with <strong>Suno</strong>. Fan art; FINAL FANTASY XI belongs to Square Enix.</p>
   <p>🎧 Listening with friends? Open a studio and share it with <strong>Go Live</strong> in Discord so everyone hears the same track.</p>
 </footer>
-<script src="studios.js"></script>
 <script>
+// Load studios.js fresh each time (GitHub Pages caches files ~10 min), then build the page.
 (function () {
+  const s = document.createElement("script");
+  s.src = "studios.js?t=" + Date.now();
+  s.onload = s.onerror = () => window.buildHub();
+  document.head.append(s);
+})();
+window.buildHub = function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const grid = document.getElementById("studios");
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -193,7 +199,7 @@
   }
   addEventListener("resize", () => { size(); if (reduce) draw(0); });
   size(); requestAnimationFrame(draw);
-})();
+};
 </script>
 </body>
 </html>
