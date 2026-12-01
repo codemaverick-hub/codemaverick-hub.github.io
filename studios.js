@@ -61,9 +61,11 @@ window.STUDIOS = [
     genres: [["Frontier lofi", "live"], ["Wildlands cinematic", "live"]],
   },
   {
-    city: "Tavnazia", character: "Prishe", live: false,
-    tagline: "A small light at the far edge of the world.",
+    city: "Tavnazia", character: "Prishe", live: true,
+    tagline: "A candlelit stone room in the Tavnazian Safehold, snow falling over the sea cliffs.",
+    url: "https://codemaverick-hub.github.io/tavnazia-candlelight/",
+    art: "art/tavnazia-prishe.jpg", preview: "art/tavnazia-preview.mp4",
     accent: "#e8d27a",
-    genres: [],
+    genres: [["Candlelight piano", "live"], ["Dawn Choir", "live"]],
   },
 ];
