@@ -87,6 +87,17 @@
   .enter:hover, .enter:focus-visible { filter: brightness(1.12); transform: translateX(2px); }
   .enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .enter.disabled { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: normal; cursor: default; }
+  /* Character skin toggle: on each card with an alternate character, and one for all cards. */
+  .skin-toggle { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; border: 1px solid var(--line);
+    background: rgba(8, 11, 24, .55); align-self: flex-start; }
+  .skin-toggle button { font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 0;
+    padding: 4px 12px; border-radius: 99px; cursor: pointer; transition: background .2s, color .2s; }
+  .skin-toggle button[aria-pressed="true"] { background: var(--accent); color: #0b1022; font-weight: 600; }
+  .skin-toggle button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .all-skins { --accent: var(--gold); margin: 18px auto 0; display: flex; justify-content: center; gap: 10px; align-items: center;
+    color: var(--muted); font-size: 13px; }
+  .media img.swap { animation: swapin .5s ease; }
+  @keyframes swapin { from { opacity: .3; } to { opacity: 1; } }
   footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 13px;
     padding: 20px 20px 48px; max-width: 680px; margin: 0 auto; }
   footer p { margin: 6px 0; }
@@ -103,6 +114,11 @@
     <div class="eyebrow">Vana'diel after dark</div>
     <h1>Vana'diel Lofi</h1>
     <p>Cozy late-night studios from the cities of Vana'diel. Pick a city, press Enter, and let the music play.</p>
+    <div class="all-skins" id="allSkins" hidden><span>Who's home:</span>
+      <div class="skin-toggle" role="group" aria-label="Character for every studio">
+        <button type="button" data-skin="default" aria-pressed="true">Main cast</button><button type="button" data-skin="alt" aria-pressed="false">Alternates</button>
+      </div>
+    </div>
   </header>
   <section class="grid" id="studios" aria-label="Studios"></section>
 </main>
@@ -163,6 +179,52 @@ window.buildHub = function () {
     }
     card.append(body);
     grid.append(card);
+
+    // Alternate character ("skin"): a toggle that swaps the art, name, preview and Enter link.
+    if (s.live && s.url && s.alt && s.alt.art) {
+      const looks = {
+        default: { character: s.character, tagline: s.tagline, art: s.art, preview: s.preview, url: s.url },
+        alt: { character: s.alt.character, tagline: s.alt.tagline || s.tagline, art: s.alt.art,
+               preview: s.alt.preview, url: s.url + "?skin=" + (s.alt.skin || "alt") },
+      };
+      const img = media.querySelector("img"), v = media.querySelector("video");
+      const h2 = body.querySelector("h2"), tag = body.querySelector(".tag"), a = body.querySelector(".enter");
+      const tg = el("div", "skin-toggle"); tg.setAttribute("role", "group");
+      tg.setAttribute("aria-label", "Character in the " + s.city + " studio");
+      const btns = {};
+      for (const k of ["default", "alt"]) {
+        const b = el("button", null, looks[k].character); b.type = "button"; b.dataset.skin = k;
+        b.onclick = () => { set(k, true); try { localStorage.setItem("hub-skin:" + s.city, k); } catch {} };
+        btns[k] = b; tg.append(b);
+      }
+      body.querySelector(".city").after(tg);
+      let cur = null;
+      const set = (k, animate) => {
+        if (k === cur) return; cur = k; const L = looks[k];
+        for (const b of Object.values(btns)) b.setAttribute("aria-pressed", String(b.dataset.skin === k));
+        img.src = L.art; img.alt = L.character + " in the " + s.city + " studio";
+        if (animate) { img.classList.remove("swap"); void img.offsetWidth; img.classList.add("swap"); }
+        h2.textContent = L.character; if (tag) tag.textContent = L.tagline || "";
+        a.href = L.url; a.setAttribute("aria-label", "Enter the " + s.city + " studio with " + L.character);
+        if (v) {
+          v.dataset.src = L.preview || ""; v.classList.remove("playing");
+          if (v.getAttribute("src")) { const was = !v.paused; v.src = L.preview; if (was) v.play().catch(() => {}); }
+        }
+      };
+      let saved = null; try { saved = localStorage.getItem("hub-skin:" + s.city); } catch {}
+      set(saved === "alt" ? "alt" : "default", false);
+      (window.hubSkinSetters = window.hubSkinSetters || []).push((k) => { set(k, true); try { localStorage.setItem("hub-skin:" + s.city, k); } catch {} });
+    }
+  }
+
+  // "Who's home" switch: flips every card that has an alternate character.
+  const all = document.getElementById("allSkins");
+  if (window.hubSkinSetters && hubSkinSetters.length) {
+    all.hidden = false;
+    for (const b of all.querySelectorAll("button")) b.onclick = () => {
+      for (const o of all.querySelectorAll("button")) o.setAttribute("aria-pressed", String(o === b));
+      hubSkinSetters.forEach((f) => f(b.dataset.skin));
+    };
   }
 
   // Play previews only while on screen (saves data on phones).

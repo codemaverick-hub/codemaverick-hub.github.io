@@ -3,12 +3,16 @@
 //   art     = key art still (jpg, ~800 px wide) in art/
 //   preview = short muted loop (mp4, 640 px, no audio) in art/; cut it with the ffmpeg line in HANDOFF.md
 //   genres  = [name, "live" | "soon"] pairs
+//   alt     = optional alternate character (skin): { character, art, preview, tagline?, skin? }.
+//             The card gets a toggle; Enter opens url + "?skin=alt" (or alt.skin).
 window.STUDIOS = [
   {
     city: "Bastok", character: "Elivira", live: true,
     tagline: "Rain on the window, a mug of something warm, the lamps of Bastok glowing below.",
     url: "https://codemaverick-hub.github.io/bastok-nightshift/",
     art: "art/bastok-elivira.jpg", preview: "art/bastok-preview.mp4",
+    alt: { character: "Ayame", art: "art/bastok-ayame.jpg", preview: "art/bastok-ayame-preview.mp4",
+           tagline: "The Metalworks' samurai off duty: a warm mug, rain on the glass, the musket left on its hooks." },
     accent: "#6f8fe0",
     genres: [["Nightshift lofi", "live"], ["Iron Metal", "live"], ["After Hours jazz", "live"]],
   },
@@ -17,6 +21,8 @@ window.STUDIOS = [
     tagline: "A starlit treehouse, warm tea, and the windmills turning slow.",
     url: "https://codemaverick-hub.github.io/windurst-starlight/",
     art: "art/windurst-perih.jpg", preview: "art/windurst-preview.mp4",
+    alt: { character: "Shantotto", art: "art/windurst-shantotto.jpg", preview: "art/windurst-shantotto-preview.mp4",
+           tagline: "The great Shantotto, off duty for once: tea in the treehouse, and not one spell cast all night." },
     accent: "#7fcf9a",
     genres: [["Starlight lofi", "live"], ["Starwood Folk", "live"], ["Moonlit Dreams ambient", "live"]],
   },
@@ -25,6 +31,8 @@ window.STUDIOS = [
     tagline: "Candlelight, warm tea, and the cathedral spires under a full moon.",
     url: "https://codemaverick-hub.github.io/sandoria-candlelight/",
     art: "art/sandoria-curilla.jpg", preview: "art/sandoria-preview.mp4",
+    alt: { character: "Claidie", art: "art/sandoria-claidie.jpg", preview: "art/sandoria-claidie-preview.mp4",
+           tagline: "The youngest princess of San d'Oria, slipped away from court for tea by candlelight." },
     accent: "#d9727a",
     genres: [["Candlelight lofi", "live"], ["Knightsong", "live"]],
   },
