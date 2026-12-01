@@ -87,13 +87,24 @@
   .enter:hover, .enter:focus-visible { filter: brightness(1.12); transform: translateX(2px); }
   .enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .enter.disabled { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: normal; cursor: default; }
-  /* Character skin toggle: on each card with an alternate character, and one for all cards. */
+  /* Residents picker (2026-12-01): each live card can have 2+ characters. A row of pills that scrolls
+     sideways when it overflows, with arrow buttons when there are more than 3. Also the "Who's home" switch. */
   .skin-toggle { display: inline-flex; padding: 3px; gap: 2px; border-radius: 99px; border: 1px solid var(--line);
-    background: rgba(8, 11, 24, .55); align-self: flex-start; }
+    background: rgba(8, 11, 24, .55); align-self: flex-start; max-width: 100%; }
   .skin-toggle button { font: inherit; font-size: 12px; color: var(--muted); background: transparent; border: 0;
-    padding: 4px 12px; border-radius: 99px; cursor: pointer; transition: background .2s, color .2s; }
+    padding: 4px 12px; border-radius: 99px; cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; flex: none; }
   .skin-toggle button[aria-pressed="true"] { background: var(--accent); color: #0b1022; font-weight: 600; }
   .skin-toggle button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .residents { display: flex; align-items: center; gap: 4px; max-width: 100%; align-self: stretch; }
+  .residents .skin-toggle { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .residents .skin-toggle::-webkit-scrollbar { display: none; }
+  .residents .skin-toggle button { scroll-snap-align: center; }
+  .residents .arrow { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
+    background: rgba(8, 11, 24, .55); color: var(--ink); font: inherit; font-size: 15px; line-height: 1; padding: 0; }
+  .residents .arrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .skin-toggle .era { font-size: 10px; opacity: .75; margin-left: 4px; letter-spacing: .05em; }
+  .badge.era { left: auto; right: 12px; color: #f1d9a6; border-color: rgba(241, 217, 166, .45); }
+  .badge.era[hidden] { display: none; }
   .all-skins { --accent: var(--gold); margin: 18px auto 0; display: flex; justify-content: center; gap: 10px; align-items: center;
     color: var(--muted); font-size: 13px; }
   .media img.swap { animation: swapin .5s ease; }
@@ -103,9 +114,10 @@
   footer p { margin: 6px 0; }
   footer strong { color: var(--ink); font-weight: 600; }
   /* Phones and tablets (2026-12-01): finger-sized toggles and Enter links, no sticky hover lift after a tap. */
-  .skin-toggle button, .enter { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .skin-toggle button, .residents .arrow, .enter { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   @media (pointer: coarse) {
     .skin-toggle button { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+    .residents .arrow { width: 44px; height: 44px; font-size: 18px; }
     .enter { min-height: 48px; padding: 12px 24px; }
     .all-skins { flex-wrap: wrap; }
   }
@@ -155,7 +167,7 @@ window.buildHub = function () {
     if (s.live && s.art) {
       const img = el("img"); img.src = s.art; img.alt = s.character + " in the " + s.city + " studio"; img.loading = "lazy";
       media.append(img);
-      if ((s.preview || (s.alt && s.alt.preview)) && !reduce) {   // a card whose only preview is the alt's still gets the video
+      if ((s.preview || (s.residents || []).some((r) => r.preview) || (s.alt && s.alt.preview)) && !reduce) {   // a card whose only preview belongs to another resident still gets the video
         const v = el("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
         v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
         v.dataset.src = s.preview || "";
@@ -168,6 +180,7 @@ window.buildHub = function () {
       ph.append(inner); media.append(ph);
     }
     media.append(el("span", "badge" + (s.live ? " on" : ""), s.live ? "Live" : "Coming soon"));
+    const eraBadge = el("span", "badge era", "Crystal War era"); eraBadge.hidden = s.era !== "past"; media.append(eraBadge);
     card.append(media);
 
     const body = el("div", "body");
@@ -188,31 +201,44 @@ window.buildHub = function () {
     card.append(body);
     grid.append(card);
 
-    // Alternate character ("skin"): a toggle that swaps the art, name, preview and Enter link.
-    if (s.live && s.url && s.alt && s.alt.art) {
-      const looks = {
-        default: { character: s.character, tagline: s.tagline, art: s.art, preview: s.preview, url: s.url },
-        alt: { character: s.alt.character, tagline: s.alt.tagline || s.tagline, art: s.alt.art,
-               preview: s.alt.preview, url: s.url + "?skin=" + (s.alt.skin || "alt") },
-      };
+    // Residents: the card's own character plus s.residents (and the older single s.alt). A pill picker swaps
+    // the art, name, tagline, preview, era badge and Enter link (url + "?skin=<id>").
+    const looks = [{ id: "default", character: s.character, tagline: s.tagline, art: s.art, preview: s.preview, era: s.era, url: s.url }];
+    for (const r of s.residents || []) if (r && r.art && r.id)
+      looks.push({ id: r.id, character: r.character, tagline: r.tagline || s.tagline, art: r.art, preview: r.preview, era: r.era,
+                   url: s.url + "?skin=" + encodeURIComponent(r.id), aliases: r.aliases || [] });
+    if (s.alt && s.alt.art)
+      looks.push({ id: s.alt.skin || "alt", character: s.alt.character, tagline: s.alt.tagline || s.tagline, art: s.alt.art,
+                   preview: s.alt.preview, era: s.alt.era, url: s.url + "?skin=" + (s.alt.skin || "alt"), aliases: ["alt"] });
+    if (s.live && s.url && looks.length > 1) {
       const img = media.querySelector("img"), v = media.querySelector("video");
       const h2 = body.querySelector("h2"), tag = body.querySelector(".tag"), a = body.querySelector(".enter");
+      const wrap = el("div", "residents");
       const tg = el("div", "skin-toggle"); tg.setAttribute("role", "group");
-      tg.setAttribute("aria-label", "Character in the " + s.city + " studio");
-      const btns = {};
-      for (const k of ["default", "alt"]) {
-        const b = el("button", null, looks[k].character); b.type = "button"; b.dataset.skin = k;
-        b.onclick = () => { set(k, true); try { localStorage.setItem("hub-skin:" + s.city, k); } catch {} };
-        btns[k] = b; tg.append(b);
-      }
-      body.querySelector(".city").after(tg);
-      let cur = null;
-      const set = (k, animate) => {
-        if (k === cur) return; cur = k; const L = looks[k];
-        for (const b of Object.values(btns)) b.setAttribute("aria-pressed", String(b.dataset.skin === k));
+      tg.setAttribute("aria-label", "Who's home in the " + s.city + " studio");
+      const btns = looks.map((L, i) => {
+        const b = el("button", null, L.character); b.type = "button"; b.dataset.i = i;
+        if (L.era === "past") { const e = el("span", "era", "CW"); e.title = "Crystal War era"; b.append(e); b.title = L.character + " (Crystal War era)"; }
+        b.onclick = () => pick(i, true);
+        tg.append(b); return b;
+      });
+      let cur = -1;
+      const step = (d) => pick((cur + d + looks.length) % looks.length, true);
+      if (looks.length > 3) {
+        const prev = el("button", "arrow", "‹"), next = el("button", "arrow", "›");
+        prev.type = next.type = "button"; prev.setAttribute("aria-label", "Previous resident"); next.setAttribute("aria-label", "Next resident");
+        prev.onclick = () => step(-1); next.onclick = () => step(1);
+        wrap.append(prev, tg, next);
+      } else wrap.append(tg);
+      body.querySelector(".city").after(wrap);
+      const set = (i, animate) => {
+        if (i === cur) return; cur = i; const L = looks[i];
+        btns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+        const bt = btns[i]; tg.scrollTo({ left: bt.offsetLeft - (tg.clientWidth - bt.offsetWidth) / 2, behavior: animate && !reduce ? "smooth" : "auto" });
         img.src = L.art; img.alt = L.character + " in the " + s.city + " studio";
         if (animate) { img.classList.remove("swap"); void img.offsetWidth; img.classList.add("swap"); }
         h2.textContent = L.character; if (tag) tag.textContent = L.tagline || "";
+        eraBadge.hidden = L.era !== "past";
         a.href = L.url; a.setAttribute("aria-label", "Enter the " + s.city + " studio with " + L.character);
         if (v) {
           v.dataset.src = L.preview || ""; v.classList.remove("playing");
@@ -220,9 +246,13 @@ window.buildHub = function () {
           else if (v.getAttribute("src") || v.dataset.vis) { v.src = L.preview; if (v.dataset.vis) v.play().catch(() => {}); }
         }
       };
+      const pick = (i, animate) => { set(i, animate); try { localStorage.setItem("hub-skin:" + s.city, looks[i].id); } catch {} };
+      // Saved choice: a resident id ("alt" from the old two-way toggle maps to the first alternate).
       let saved = null; try { saved = localStorage.getItem("hub-skin:" + s.city); } catch {}
-      set(saved === "alt" ? "alt" : "default", false);
-      (window.hubSkinSetters = window.hubSkinSetters || []).push((k) => { set(k, true); try { localStorage.setItem("hub-skin:" + s.city, k); } catch {} });
+      let si = looks.findIndex((L) => L.id === saved || (L.aliases || []).includes(saved));
+      if (si < 0 && saved === "alt") si = 1;
+      set(Math.max(0, si), false);
+      (window.hubSkinSetters = window.hubSkinSetters || []).push((k) => pick(k === "alt" ? 1 : 0, true));
     }
   }
 
