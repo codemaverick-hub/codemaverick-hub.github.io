@@ -49,6 +49,8 @@ window.STUDIOS = [
     tagline: "A dancer resting after the last show of the night, Ru'Lude and the airships lit up outside.",
     url: "https://codemaverick-hub.github.io/jeuno-night-arcade/",
     art: "art/jeuno-lilisette.jpg",
+    alt: { character: "Shikaree Z", art: "art/jeuno-shikaree-z.jpg", preview: "art/jeuno-shikaree-z-preview.mp4",
+           tagline: "A Mithran sin hunter off duty, helmet set aside, tea in hand above the lights of Jeuno." },
     accent: "#c98ad8",
     genres: [["Night Arcade city-pop", "live"], ["Moonshade Tango", "live"]],
   },
