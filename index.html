@@ -147,10 +147,10 @@ window.buildHub = function () {
     if (s.live && s.art) {
       const img = el("img"); img.src = s.art; img.alt = s.character + " in the " + s.city + " studio"; img.loading = "lazy";
       media.append(img);
-      if (s.preview && !reduce) {
+      if ((s.preview || (s.alt && s.alt.preview)) && !reduce) {   // a card whose only preview is the alt's still gets the video
         const v = el("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
         v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
-        v.dataset.src = s.preview;
+        v.dataset.src = s.preview || "";
         v.addEventListener("playing", () => v.classList.add("playing"));
         media.append(v);
       }
@@ -208,7 +208,8 @@ window.buildHub = function () {
         a.href = L.url; a.setAttribute("aria-label", "Enter the " + s.city + " studio with " + L.character);
         if (v) {
           v.dataset.src = L.preview || ""; v.classList.remove("playing");
-          if (v.getAttribute("src")) { const was = !v.paused; v.src = L.preview; if (was) v.play().catch(() => {}); }
+          if (!L.preview) { v.pause(); v.removeAttribute("src"); v.load(); }   // this look has no preview: show the still
+          else if (v.getAttribute("src") || v.dataset.vis) { v.src = L.preview; if (v.dataset.vis) v.play().catch(() => {}); }
         }
       };
       let saved = null; try { saved = localStorage.getItem("hub-skin:" + s.city); } catch {}
@@ -233,12 +234,13 @@ window.buildHub = function () {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         const v = e.target;
-        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+        v.dataset.vis = e.isIntersecting ? "1" : "";
+        if (e.isIntersecting && v.dataset.src) { if (v.getAttribute("src") !== v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); }
         else v.pause();
       }
     }, { threshold: 0.25 });
     vids.forEach((v) => io.observe(v));
-  } else vids.forEach((v) => { v.src = v.dataset.src; v.play().catch(() => {}); });
+  } else vids.forEach((v) => { v.dataset.vis = "1"; if (v.dataset.src) { v.src = v.dataset.src; v.play().catch(() => {}); } });
 
   // Twinkling stars.
   const c = document.getElementById("sky"), x = c.getContext("2d");
