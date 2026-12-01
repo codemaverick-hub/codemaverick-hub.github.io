@@ -10,7 +10,7 @@ window.STUDIOS = [
     url: "https://codemaverick-hub.github.io/bastok-nightshift/",
     art: "art/bastok-elivira.jpg", preview: "art/bastok-preview.mp4",
     accent: "#6f8fe0",
-    genres: [["Nightshift lofi", "live"], ["Iron Metal", "soon"], ["After Hours Jazz", "soon"]],
+    genres: [["Nightshift lofi", "live"], ["Iron Metal", "live"], ["After Hours jazz", "live"]],
   },
   {
     city: "Windurst", character: "Perih Vashai", live: true,
@@ -18,7 +18,7 @@ window.STUDIOS = [
     url: "https://codemaverick-hub.github.io/windurst-starlight/",
     art: "art/windurst-perih.jpg", preview: "art/windurst-preview.mp4",
     accent: "#7fcf9a",
-    genres: [["Starlight lofi", "live"], ["Starwood Folk", "soon"], ["Ambient", "soon"]],
+    genres: [["Starlight lofi", "live"], ["Starwood Folk", "live"], ["Moonlit Dreams ambient", "live"]],
   },
   {
     city: "San d'Oria", character: "Curilla", live: true,
