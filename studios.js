@@ -37,10 +37,12 @@ window.STUDIOS = [
     genres: [["After Hours lofi", "live"], ["Black Tide shanties", "live"]],
   },
   {
-    city: "Jeuno", character: "Lilisette", live: false,
-    tagline: "A dancer resting after the last show of the night.",
+    city: "Jeuno", character: "Lilisette", live: true,
+    tagline: "A dancer resting after the last show of the night, Ru'Lude and the airships lit up outside.",
+    url: "https://codemaverick-hub.github.io/jeuno-night-arcade/",
+    art: "art/jeuno-lilisette.jpg",
     accent: "#c98ad8",
-    genres: [],
+    genres: [["Night Arcade city-pop", "live"], ["Moonshade Tango", "live"]],
   },
   {
     city: "Aht Urhgan", character: "Aphmau", live: true,
