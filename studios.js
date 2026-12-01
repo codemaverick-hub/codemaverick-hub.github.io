@@ -18,6 +18,8 @@ window.STUDIOS = [
     residents: [
       { id: "ayame", era: "present", character: "Ayame", art: "art/bastok-ayame.jpg", preview: "art/bastok-ayame-preview.mp4",
            tagline: "The Metalworks' samurai off duty: a warm mug, rain on the glass, the musket left on its hooks." },
+      { id: "adelheid", era: "past", character: "Adelheid", art: "art/bastok-adelheid.jpg", preview: "art/bastok-adelheid-preview.mp4",
+           tagline: "The Scouts' scholar between missions in Bastok: notes set aside, a warm mug, rain on the glass." },
     ],
     accent: "#6f8fe0",
     genres: [["Nightshift lofi", "live"], ["Iron Metal", "live"], ["After Hours jazz", "live"]],
