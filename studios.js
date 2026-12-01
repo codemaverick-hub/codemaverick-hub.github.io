@@ -32,4 +32,28 @@ window.STUDIOS = [
     accent: "#e0b062",
     genres: [],
   },
+  {
+    city: "Jeuno", character: "Lilisette", live: false,
+    tagline: "A dancer resting after the last show of the night.",
+    accent: "#c98ad8",
+    genres: [],
+  },
+  {
+    city: "Aht Urhgan", character: "Aphmau", live: false,
+    tagline: "Warm desert night over the Empire's rooftops.",
+    accent: "#e8956a",
+    genres: [],
+  },
+  {
+    city: "Adoulin", character: "Arciela", live: false,
+    tagline: "Quiet hours in the new frontier city.",
+    accent: "#8ab8e8",
+    genres: [],
+  },
+  {
+    city: "Tavnazia", character: "Prishe", live: false,
+    tagline: "A small light at the far edge of the world.",
+    accent: "#e8d27a",
+    genres: [],
+  },
 ];
