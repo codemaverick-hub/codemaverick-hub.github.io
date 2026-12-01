@@ -102,6 +102,14 @@
     padding: 20px 20px 48px; max-width: 680px; margin: 0 auto; }
   footer p { margin: 6px 0; }
   footer strong { color: var(--ink); font-weight: 600; }
+  /* Phones and tablets (2026-12-01): finger-sized toggles and Enter links, no sticky hover lift after a tap. */
+  .skin-toggle button, .enter { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @media (pointer: coarse) {
+    .skin-toggle button { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+    .enter { min-height: 48px; padding: 12px 24px; }
+    .all-skins { flex-wrap: wrap; }
+  }
+  @media (hover: none) { .card.live:hover { transform: none; } .enter:hover { transform: none; filter: none; } }
   @media (max-width: 520px) { main { padding-top: 40px; } .moon { width: 48px; height: 48px; } }
   @media (prefers-reduced-motion: reduce) { .card, .enter, .media video { transition: none; } }
 </style>
