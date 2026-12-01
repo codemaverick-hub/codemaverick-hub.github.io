@@ -29,10 +29,12 @@ window.STUDIOS = [
     genres: [["Candlelight lofi", "live"], ["Knightsong", "live"]],
   },
   {
-    city: "Norg", character: "Lion", live: false,
-    tagline: "Lantern light in the pirates' hideout.",
+    city: "Norg", character: "Lion", live: true,
+    tagline: "Lantern light in the pirates' cove, ships at rest on the moonlit water.",
+    url: "https://codemaverick-hub.github.io/norg-after-hours/",
+    art: "art/norg-lion.jpg", preview: "art/norg-preview.mp4",
     accent: "#e0b062",
-    genres: [],
+    genres: [["After Hours lofi", "live"], ["Black Tide shanties", "live"]],
   },
   {
     city: "Jeuno", character: "Lilisette", live: false,
