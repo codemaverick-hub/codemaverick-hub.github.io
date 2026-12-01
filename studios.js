@@ -21,10 +21,12 @@ window.STUDIOS = [
     genres: [["Starlight lofi", "live"], ["Starwood Folk", "soon"], ["Ambient", "soon"]],
   },
   {
-    city: "San d'Oria", character: "Curilla", live: false,
-    tagline: "A knight off duty, somewhere in the Kingdom.",
+    city: "San d'Oria", character: "Curilla", live: true,
+    tagline: "Candlelight, warm tea, and the cathedral spires under a full moon.",
+    url: "https://codemaverick-hub.github.io/sandoria-candlelight/",
+    art: "art/sandoria-curilla.jpg", preview: "art/sandoria-preview.mp4",
     accent: "#d9727a",
-    genres: [],
+    genres: [["Candlelight lofi", "live"], ["Knightsong", "live"]],
   },
   {
     city: "Norg", character: "Lion", live: false,
