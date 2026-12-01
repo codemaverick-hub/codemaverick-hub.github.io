@@ -36,8 +36,6 @@ window.STUDIOS = [
            tagline: "Windurst's Star Sibyl, far from Heavens Tower, reading the stars over a cup of tea." },
       { id: "apururu", era: "present", character: "Apururu", art: "art/windurst-apururu.jpg", preview: "art/windurst-apururu-preview.mp4",
            tagline: "The Minister of the Manustery takes a well-earned break: warm tea and the windmills turning slow." },
-      { id: "caitsith", era: "past", character: "Cait Sith", art: "art/windurst-cait-sith.jpg", preview: "art/windurst-cait-sith-preview.mp4",
-           tagline: "A crowned cat from the days of the Crystal War, curled up on a cushion with a cup of tea." },
     ],
     accent: "#7fcf9a",
     genres: [["Starlight lofi", "live"], ["Starwood Folk", "live"], ["Moonlit Dreams ambient", "live"]],
